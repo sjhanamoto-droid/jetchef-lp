@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { IMG } from '../data/images'
 import './Header.css'
+import { LEGACY_HOME } from '../lib/paths'
 
 const SECTIONS = [
   { label: 'JET CHEFとは', id: 'about' },
@@ -17,7 +18,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
-  const solid = scrolled || location.pathname !== '/'
+  const solid = scrolled || location.pathname !== LEGACY_HOME
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -28,10 +29,10 @@ export default function Header() {
 
   const goSection = (id: string) => {
     setMenuOpen(false)
-    if (location.pathname === '/') {
+    if (location.pathname === LEGACY_HOME) {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
     } else {
-      navigate('/', { state: { scrollTo: id } })
+      navigate(LEGACY_HOME, { state: { scrollTo: id } })
     }
   }
 

@@ -11,8 +11,9 @@ import { CONTACT } from '../data/contact'
 import { PERSONAL_ORDERS } from '../data/orders'
 import { STATS, ACHIEVEMENTS } from '../data/content'
 import '../renewal/renewal.css'
+import { LEGACY_HOME } from '../lib/paths'
 
-/* /renewal — jetchef.jp（Studio版）のデザイン・レイアウトを再現したページ。
+/* トップ（/） — jetchef.jp（Studio版）のデザイン・レイアウトを再現したページ。
    共通ヘッダー/フッターは App 側で非表示にしてこのページ専用のものを使い、
    右側（スマホは下部）の注文・お問い合わせボタンは他ページと同じ SideRail を使う。
    PC（541px〜）は幅1000pxの固定レイアウトを画面幅に合わせて縮小（--rn-zoom）、
@@ -351,7 +352,7 @@ function Journal() {
           </p>
           <div className="rn-journal__cta">
             <Link to="/blog/about-jetchef" className="rn-journal__btn">開発ストーリーを読む</Link>
-            <Link to="/" state={{ scrollTo: 'barrier-free' }} className="rn-journal__ghost">食のバリアフリーについて読む</Link>
+            <Link to={LEGACY_HOME} state={{ scrollTo: 'barrier-free' }} className="rn-journal__ghost">食のバリアフリーについて読む</Link>
           </div>
         </div>
         <ul className="rn-journal__grid">

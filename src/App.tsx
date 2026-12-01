@@ -12,6 +12,7 @@ import Blog from './pages/Blog'
 import Article from './pages/Article'
 import Order from './pages/Order'
 import Renewal from './pages/Renewal'
+import { LEGACY_HOME } from './lib/paths'
 
 function PanelDeepLink() {
   const [params, setParams] = useSearchParams()
@@ -34,8 +35,10 @@ export default function App() {
   const { panel } = useUI()
   const { pathname } = useLocation()
 
-  /* /renewal は jetchef.jp 再現ページ。専用のヘッダー/フッターを持つので共通のものは出さない（右側ボタンは共通の SideRail） */
-  if (pathname === '/renewal') {
+  /* トップ（/）はリニューアルページ。専用のヘッダー/フッターを持つので共通のものは出さない（右側ボタンは共通の SideRail）。
+     旧トップは LEGACY_HOME（/renewal）へ移動し、/blog・/order と同じ共通レイアウトで表示する */
+  const isRenewalTop = pathname === '/' || !/^\/(blog|order|renewal)(\/|$)/.test(pathname)
+  if (isRenewalTop) {
     return (
       <>
         <ScrollManager />
@@ -61,11 +64,10 @@ export default function App() {
         <Header />
         <main id="main">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path={LEGACY_HOME} element={<Home />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<Article />} />
             <Route path="/order" element={<Order />} />
-            <Route path="*" element={<Home />} />
           </Routes>
         </main>
         <Footer />

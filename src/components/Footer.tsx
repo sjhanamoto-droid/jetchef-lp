@@ -3,6 +3,7 @@ import { useUI } from '../ui/ui'
 import { IMG } from '../data/images'
 import { CONTACT, STORE } from '../data/contact'
 import './Footer.css'
+import { LEGACY_HOME } from '../lib/paths'
 
 const SECTIONS = [
   { label: 'JET CHEFとは', id: 'about' },
@@ -21,8 +22,8 @@ export default function Footer() {
   const location = useLocation()
 
   const goSection = (id: string) => {
-    if (location.pathname === '/') document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    else navigate('/', { state: { scrollTo: id } })
+    if (location.pathname === LEGACY_HOME) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    else navigate(LEGACY_HOME, { state: { scrollTo: id } })
   }
 
   return (
