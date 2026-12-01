@@ -7,7 +7,7 @@ export default function Temperature() {
     <section id="temperature" className="temp section">
       <div className="container temp__inner">
         <Reveal className="temp__media" x={-24}>
-          <img src={IMG.heatingContainer} alt="食材温度を測定する様子" loading="lazy" />
+          <img src={IMG.heatingContainer} alt="温度計でうなぎの温度を測定する様子" loading="lazy" />
           <span className="temp__chip">体温＋約25℃前後で設計</span>
         </Reveal>
 

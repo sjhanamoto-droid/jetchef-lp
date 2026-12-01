@@ -17,7 +17,7 @@ export const IMG = {
   footerBg: `${BASE}/s-1280x853_v-fms_webp_533abc07-275e-461b-b48c-cb3cca6bd5a6.webp`,
 
   // Feature
-  heatingContainer: `${BASE}/s-722x512_v-fs_webp_0c2b3c7f-42a5-4196-9387-4db9a0a55dd3.webp`,
+  heatingContainer: `${BASE}/thermometer-eel-722x512.jpg`,
   meishin: `${BASE}/s-1080x720_v-fs_webp_28967641-7f22-455a-8ac4-9d2c25f393a0.webp`,
 
   // Products — unagi

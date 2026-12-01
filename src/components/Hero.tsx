@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { useUI } from '../ui/ui'
@@ -8,11 +9,32 @@ const ease = [0.22, 1, 0.36, 1] as const
 /* 動画の上のテキスト・ボタン類を表示するか（false で動画のみ） */
 const SHOW_OVERLAY = false
 
+/* 背景動画（YouTube ID）— スマホ幅（〜768px）は SP 用に差し替え */
+const VIDEO_PC = '7fK2NotfTcg'
+const VIDEO_SP = '_i0R1bAci7A'
+const SP_QUERY = '(max-width: 768px)'
+
+const videoSrc = (id: string) =>
+  `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3&fs=0`
+
+function useIsSP() {
+  const [isSP, setIsSP] = useState(() => typeof window !== 'undefined' && window.matchMedia(SP_QUERY).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(SP_QUERY)
+    const onChange = () => setIsSP(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return isSP
+}
+
 const BADGES = ['特許取得済', '法人対応', '累計100万個以上', 'Uber Eats 総合評価1位店']
 
 export default function Hero() {
   const { open } = useUI()
   const navigate = useNavigate()
+  const isSP = useIsSP()
+  const videoId = isSP ? VIDEO_SP : VIDEO_PC
 
   return (
     <section id="hero" className="hero">
@@ -20,7 +42,8 @@ export default function Hero() {
         <img className="hero__poster" src={IMG.heroPoster} alt="" />
         <iframe
           className="hero__video"
-          src="https://www.youtube.com/embed/7fK2NotfTcg?autoplay=1&mute=1&loop=1&playlist=7fK2NotfTcg&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3&fs=0"
+          key={videoId}
+          src={videoSrc(videoId)}
           title="JET CHEF 背景動画"
           allow="autoplay; encrypted-media"
           frameBorder="0"
