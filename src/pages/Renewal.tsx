@@ -169,13 +169,13 @@ function Hero({ isSP }: { isSP: boolean }) {
       try {
         const d = JSON.parse(e.data)
         const state = d.event === 'onStateChange' ? d.info : d.info?.playerState
-        /* 1 = 再生中。開始直後に出るタイトル表示が消えるまで少し待ってからカバーを外す */
-        if (state === 1 && timer === undefined) timer = window.setTimeout(() => setPlaying(true), 1200)
+        /* 1 = 再生中。開始直後に出るタイトル・再生ボタン表示（約3秒）が消えてからカバーを外す */
+        if (state === 1 && timer === undefined) timer = window.setTimeout(() => setPlaying(true), 3500)
       } catch { /* YouTube 以外のメッセージは無視 */ }
     }
     window.addEventListener('message', onMessage)
     /* 再生状態を受け取れなかった場合の保険 */
-    const fallback = window.setTimeout(() => setPlaying(true), 8000)
+    const fallback = window.setTimeout(() => setPlaying(true), 10000)
     return () => {
       window.removeEventListener('message', onMessage)
       window.clearTimeout(timer)

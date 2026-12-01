@@ -33,7 +33,8 @@
   letter-spacing: 0.14em;
 }
 
-/* ---- Mobile bottom bar ---- */
+/* ---- Mobile bottom bar ----
+   画面下いっぱいに2つのボタンを半分ずつ並べる（角丸なし・すき間なし） */
 .mobile-bar {
   display: none;
   position: fixed;
@@ -41,30 +42,28 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-rail);
-  padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
-  gap: 0.6rem;
-  background: rgba(255, 253, 248, 0.92);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--c-line);
-  box-shadow: 0 -8px 24px rgba(40, 20, 8, 0.1);
+  box-shadow: 0 -6px 20px rgba(40, 20, 8, 0.12);
 }
 .mobile-bar__btn {
-  flex: 1;
+  flex: 1 1 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  padding: 0.85rem;
-  border-radius: var(--r-pill);
+  /* iPhone のホームバー領域までボタンの色を伸ばす */
+  height: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+  padding: 0 0.5rem env(safe-area-inset-bottom);
+  border-radius: 0;
   color: #fff;
   font-family: var(--f-serif-b1);
   font-weight: 800;
   font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  transition: filter 0.15s;
 }
 .mobile-bar__btn--order { background: var(--c-red); }
 .mobile-bar__btn--contact { background: var(--c-ink); }
-.mobile-bar__btn:active { transform: scale(0.97); }
+.mobile-bar__btn:active { filter: brightness(0.88); }
 
 @media (max-width: 768px) {
   .side-rail { display: none; }
