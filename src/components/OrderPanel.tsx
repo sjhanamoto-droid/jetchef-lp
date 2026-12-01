@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion'
+import OrderBanner, { GoArrow, OrderHeading } from './OrderBanner'
 import { useUI } from '../ui/ui'
 import PanelShell from './PanelShell'
-import { IMG } from '../data/images'
 import { CONTACT } from '../data/contact'
 import { PERSONAL_ORDERS, CORPORATE_ORDERS, CORPORATE_NOTE } from '../data/orders'
-import type { PersonalOrder } from '../data/orders'
 import './OrderPanel.css'
 
 const rowIn = (i: number) => ({
@@ -12,22 +11,6 @@ const rowIn = (i: number) => ({
   animate: { opacity: 1, y: 0 },
   transition: { delay: 0.12 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
 })
-
-const OrderLink = ({ order, index }: { order: PersonalOrder; index: number }) => (
-  <motion.a
-    className="order-link"
-    href={order.url}
-    target="_blank"
-    rel="noopener noreferrer"
-    {...rowIn(index)}
-  >
-    <span className="order-link__text">
-      <span className="order-link__label">{order.label}</span>
-      <span className="order-link__sub">{order.sub}</span>
-    </span>
-    <span className="order-link__arrow" aria-hidden="true">→</span>
-  </motion.a>
-)
 
 const PhoneIcon = () => (
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none">
@@ -48,59 +31,58 @@ export default function OrderPanel() {
       title="ご注文・ご予約"
       subtitle="個人のお客様・法人のお客様、それぞれの専用予約ページへご案内します。"
     >
-      {/* 個人のお客様 */}
-      <section className="panel-section">
-        <img className="panel-banner" src={IMG.bannerPersonal} alt="個人様注文はこちら" />
-        <div className="order-links">
-          {localOrders.map((o, i) => (
-            <OrderLink key={o.url} order={o} index={i} />
-          ))}
-        </div>
-      </section>
+      {/* オンライン通販でお取り寄せ */}
+      {onlineOrder && (
+        <section className="panel-section">
+          <OrderBanner label="全国通販で注文する" sub="商品・価格・送料を確認" href={onlineOrder.url} />
+        </section>
+      )}
 
       {/* 法人のお客様 */}
       <section className="panel-section">
-        <img className="panel-banner" src={IMG.bannerCorporate} alt="法人様予約はこちら" />
-        <p className="order-region-label">配達エリアをお選びください</p>
-        <div className="order-regions">
+        <OrderHeading tone="blue" badge="法人様用" title="お弁当の配達を注文する" sub="配達エリアをお選びください" />
+        <div className="order-areas">
           {CORPORATE_ORDERS.map((c, i) => (
             <motion.a
               key={c.url}
-              className="order-region"
+              className="order-area"
               href={c.url}
               target="_blank"
               rel="noopener noreferrer"
               {...rowIn(i)}
             >
-              <img src={c.image} alt="" loading="lazy" />
-              <span className="order-region__overlay" />
-              <span className="order-region__name">{c.region}</span>
-              <span className="order-region__go">法人予約 →</span>
+              <span className="order-area__text">
+                <span className="order-area__label">{c.region}</span>
+              </span>
+              <GoArrow size="sm" />
             </motion.a>
           ))}
         </div>
         <p className="panel-note">{CORPORATE_NOTE}</p>
       </section>
 
-      {/* オンライン通販でお取り寄せ */}
-      {onlineOrder && (
-        <section className="panel-section">
-          <motion.a
-            className="order-featured"
-            href={onlineOrder.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            {...rowIn(0)}
-          >
-            <span className="order-featured__text">
-              <span className="order-featured__badge">全国配送</span>
-              <span className="order-featured__label">{onlineOrder.label}</span>
-              <span className="order-featured__sub">{onlineOrder.sub}</span>
-            </span>
-            <span className="order-featured__arrow" aria-hidden="true">→</span>
-          </motion.a>
-        </section>
-      )}
+      {/* 個人のお客様 */}
+      <section className="panel-section">
+        <OrderHeading tone="green" badge="個人様用" title="お弁当の配達を注文する" />
+        <div className="order-areas order-areas--single">
+          {localOrders.map((o, i) => (
+            <motion.a
+              key={o.url}
+              className="order-area order-area--green"
+              href={o.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...rowIn(i)}
+            >
+              <span className="order-area__text">
+                <span className="order-area__label">{o.label}</span>
+                <span className="order-area__sub">{o.sub}</span>
+              </span>
+              <GoArrow size="sm" />
+            </motion.a>
+          ))}
+        </div>
+      </section>
 
       {/* お電話からのご予約 */}
       <motion.a className="order-phone" href={CONTACT.phoneHref} {...rowIn(0)}>
@@ -110,7 +92,6 @@ export default function OrderPanel() {
           <span className="order-phone__value">{CONTACT.phone}</span>
           <span className="order-phone__meta">{CONTACT.phoneHours}</span>
         </span>
-        <span className="order-phone__arrow" aria-hidden="true">→</span>
       </motion.a>
     </PanelShell>
   )

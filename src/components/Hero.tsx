@@ -5,6 +5,9 @@ import { IMG } from '../data/images'
 import './Hero.css'
 
 const ease = [0.22, 1, 0.36, 1] as const
+/* 動画の上のテキスト・ボタン類を表示するか（false で動画のみ） */
+const SHOW_OVERLAY = false
+
 const BADGES = ['特許取得済', '法人対応', '累計100万個以上', 'Uber Eats 総合評価1位店']
 
 export default function Hero() {
@@ -25,8 +28,12 @@ export default function Hero() {
           tabIndex={-1}
         />
       </div>
-      <div className="hero__scrim" />
+      {SHOW_OVERLAY && <div className="hero__scrim" />}
 
+      {/* 非表示中も見出しは検索エンジン・読み上げ向けに残す */}
+      {!SHOW_OVERLAY && <h1 className="visually-hidden">会議室が、そのままレストランに。</h1>}
+
+      {SHOW_OVERLAY && (
       <div className="hero__inner container">
         <motion.p
           className="hero__kicker"
@@ -91,6 +98,7 @@ export default function Hero() {
           ))}
         </motion.ul>
       </div>
+      )}
     </section>
   )
 }

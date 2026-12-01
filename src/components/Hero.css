@@ -30,7 +30,8 @@
   height: 56.25vw;          /* 16:9 from width */
   min-width: 177.78vh;      /* 16:9 from height */
   min-height: 100%;
-  transform: translate(-50%, -50%);
+  /* scale up so YouTube's title bar (top) and logo (bottom-right) are cropped off */
+  transform: translate(-50%, -50%) scale(1.3);
   border: 0;
   pointer-events: none;
   z-index: 1;

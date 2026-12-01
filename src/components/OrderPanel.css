@@ -71,61 +71,260 @@
 }
 .order-link:hover .order-link__arrow { transform: translateX(4px); }
 
-/* Featured category — オンライン通販でお取り寄せ */
+/* 看板風の注文ボタン（components/OrderBanner.tsx）
+   深紅/青/緑のプレート × 金縁、左上面取り、下に厚み。 */
 .order-featured {
+  --cut: 18px;
+  --plate-hi: rgba(255, 80, 60, 0.35);
+  --plate-top: #a3160d;
+  --plate-bottom: #7a0c06;
+  --base: #4d0904;
+  --glow: rgba(120, 10, 0, 0.45);
+  --glow-hover: rgba(160, 20, 0, 0.6);
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--sp-4);
-  padding: 1.4rem 1.5rem;
-  border-radius: var(--r);
-  background: linear-gradient(135deg, var(--c-red), #8f1d12);
-  border: 1px solid var(--c-red-2);
-  box-shadow: 0 12px 30px rgba(183, 39, 25, 0.35);
+  gap: clamp(0.5rem, 2vw, 0.9rem);
+  width: 100%;
+  min-height: 6.2rem;
+  padding: 1rem clamp(0.6rem, 2.2vw, 0.95rem) 1rem clamp(0.9rem, 3vw, 1.3rem);
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: center;
   color: #fff;
-  transition: transform var(--dur-1), box-shadow var(--dur-2);
+  isolation: isolate;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 6px 0 var(--base)) drop-shadow(0 14px 22px var(--glow));
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+/* gold frame */
+.order-featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, #d8b26a, #a8782f 50%, #e6c27a);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+/* inner colored plate */
+.order-featured::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  background:
+    radial-gradient(120% 140% at 50% 0%, var(--plate-hi), transparent 60%),
+    linear-gradient(180deg, var(--plate-top), var(--plate-bottom));
+  clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 1px));
+  transition: filter 0.15s ease;
 }
 .order-featured:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 40px rgba(183, 39, 25, 0.48);
+  filter: drop-shadow(0 8px 0 var(--base)) drop-shadow(0 18px 30px var(--glow-hover));
 }
+.order-featured:hover::before { filter: brightness(1.12); }
+.order-featured:active {
+  transform: translateY(5px);
+  filter: drop-shadow(0 1px 0 var(--base)) drop-shadow(0 4px 8px var(--glow));
+}
+.order-featured:focus-visible { outline: 2px solid var(--c-gold-2); outline-offset: 6px; }
+
 .order-featured__text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.3em;
   flex: 1;
   min-width: 0;
-}
-.order-featured__badge {
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: var(--t-xs);
-  letter-spacing: 0.08em;
-  padding: 0.3em 0.8em;
-  margin-bottom: 0.15em;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
 }
 .order-featured__label {
   font-family: var(--f-serif-b1);
   font-weight: 800;
-  font-size: 1.25rem;
-  line-height: 1.25;
-  color: #fff;
+  font-size: clamp(1.12rem, 5vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: #fffaf0;
+  text-shadow:
+    0 1px 0 #e9c98a,
+    0 2px 0 #b8893f,
+    0 4px 8px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
 }
 .order-featured__sub {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  width: 100%;
   font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: clamp(0.78rem, 3.2vw, 1rem);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: #fff;
+}
+.order-featured__sub::before,
+.order-featured__sub::after {
+  content: '';
+  flex: 1;
+  min-width: 0.8em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-gold-2) 30%, var(--c-gold-2));
+}
+.order-featured__sub::after { transform: scaleX(-1); }
+
+/* periodic light sweep */
+.order-featured__shine {
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 1px));
+}
+.order-featured__shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 240, 210, 0.26), transparent);
+  transform: skewX(-20deg);
+  animation: orderShine 3.6s ease-in-out infinite;
+}
+@keyframes orderShine {
+  0%, 60% { left: -40%; }
+  100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-featured__shine::after { animation: none; display: none; }
+}
+
+/* 押せる目印：金の丸矢印（components/OrderBanner.tsx GoArrow） */
+.order-go {
+  --go-ink: #7a0c06;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f3d892, #b8893f);
+  box-shadow: 0 2px 0 #6e4a14, inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: var(--go-ink);
+  transition: transform 0.2s ease;
+}
+.order-go svg { width: 55%; height: 55%; }
+.order-go--sm { width: 1.85rem; height: 1.85rem; }
+a:hover > .order-go { transform: translateX(3px); }
+
+/* 法人様用 / 個人様用 見出し — 押せないので枠・影・立体感なし。
+   色付きの札 + 明朝タイトル + 金の罫線で「セクション名」に見せる */
+.order-heading {
+  --tone: #2a63c9;
+  --tone-deep: #0e2a6a;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.35rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: var(--sp-4);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--c-gold-2), rgba(216, 172, 108, 0.15)) 1;
+}
+.order-heading--green { --tone: #23a057; --tone-deep: #0c5629; }
+.order-heading__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.7em;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--tone), var(--tone-deep));
+  font-family: var(--f-sans);
+  font-weight: 700;
   font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  color: #fff;
+  white-space: nowrap;
+}
+.order-heading__badge svg { width: 1.1em; height: 1.1em; }
+.order-heading__title {
+  margin: 0;
+  font-family: var(--f-serif-b1);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: #fffaf0;
+}
+.order-heading__sub {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  color: rgba(245, 237, 224, 0.75);
+}
+
+/* 法人エリア / 個人のボタン */
+.order-areas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+}
+.order-areas--single { grid-template-columns: 1fr; }
+.order-area {
+  --go-ink: #0e2a6a;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, #1d4fae, #0e2a6a);
+  border: 1px solid rgba(216, 172, 108, 0.7);
+  box-shadow: 0 3px 0 #06173d;
+  color: #fff;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+.order-area .order-go { --go-ink: inherit; color: var(--area-ink, #0e2a6a); }
+.order-area:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #06173d; filter: brightness(1.12); }
+.order-area:active { transform: translateY(3px); box-shadow: 0 0 0 #06173d; }
+.order-area:focus-visible { outline: 2px solid var(--c-gold-2); outline-offset: 3px; }
+.order-area__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+}
+.order-area__label {
+  font-family: var(--f-serif-b1);
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+}
+.order-area__sub {
+  font-family: var(--f-sans);
+  font-weight: 500;
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.85);
 }
-.order-featured__arrow {
-  flex-shrink: 0;
-  font-size: 1.4rem;
-  color: #fff;
-  transition: transform var(--dur-1);
+.order-area--green {
+  --area-ink: #0c5629;
+  min-height: 4.4rem;
+  padding-left: 1.25rem;
+  background: linear-gradient(180deg, #1d8a49, #0c5629);
+  box-shadow: 0 3px 0 #053317;
 }
-.order-featured:hover .order-featured__arrow { transform: translateX(4px); }
+.order-area--green:hover { box-shadow: 0 5px 0 #053317; }
+.order-area--green:active { box-shadow: 0 0 0 #053317; }
+
+.order-region-label { margin-top: var(--sp-5); }
 
 .order-region-label {
   font-family: var(--f-sans);
