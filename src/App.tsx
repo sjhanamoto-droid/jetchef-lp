@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Routes, Route, useSearchParams } from 'react-router-dom'
+import { Routes, Route, useLocation, useSearchParams } from 'react-router-dom'
 import { useUI } from './ui/ui'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -11,6 +11,7 @@ import Home from './pages/Home'
 import Blog from './pages/Blog'
 import Article from './pages/Article'
 import Order from './pages/Order'
+import Renewal from './pages/Renewal'
 
 function PanelDeepLink() {
   const [params, setParams] = useSearchParams()
@@ -31,6 +32,23 @@ function PanelDeepLink() {
 
 export default function App() {
   const { panel } = useUI()
+  const { pathname } = useLocation()
+
+  /* /renewal は jetchef.jp 再現ページ。専用のヘッダー/フッターを持つので共通のものは出さない（右側ボタンは共通の SideRail） */
+  if (pathname === '/renewal') {
+    return (
+      <>
+        <ScrollManager />
+        <PanelDeepLink />
+        <div inert={panel ? true : undefined}>
+          <Renewal />
+          <SideRail />
+        </div>
+        <OrderPanel />
+        <ContactPanel />
+      </>
+    )
+  }
 
   return (
     <>
