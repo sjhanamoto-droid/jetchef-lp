@@ -89,28 +89,119 @@ const Stars = () => (
 /* ---------------------------------------------------------------- */
 
 function Header() {
-  const go = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const navigate = useNavigate()
+  const scrollTo = (id: string) => {
     if (id === 'home') window.scrollTo({ top: 0, behavior: 'smooth' })
     else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
+  const go = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    setMenuOpen(false)
+    scrollTo(id)
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
+
   return (
-    <header className="rn-header">
-      <nav className="rn-nav" aria-label="メインメニュー">
-        {NAV.map((n) => (
-          <a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>
-        ))}
+    <>
+      <header className={`rn-header ${menuOpen ? 'is-open' : ''}`}>
+        {/* SP: ロゴ＋ハンバーガーのバー（PCでは非表示） */}
+        <a href="#home" className="rn-header__logo" onClick={go('home')} aria-label="JET CHEF ホーム">
+          <img src={R_IMG.logo} alt="JET CHEF" />
+        </a>
+        <button
+          type="button"
+          className={`rn-burger ${menuOpen ? 'is-open' : ''}`}
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-label={menuOpen ? 'メニューを閉じる' : 'メニューを開く'}
+          aria-expanded={menuOpen}
+          aria-controls="rn-menu"
+        >
+          <span /><span /><span />
+        </button>
+        {/* PC: テキストナビ（SPでは非表示） */}
+        <nav className="rn-nav" aria-label="メインメニュー">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>
+          ))}
+        </nav>
+      </header>
+
+      {/* SPメニュー — header の backdrop-filter の影響を受けないよう兄弟要素に置く */}
+      <nav id="rn-menu" className={`rn-menu ${menuOpen ? 'is-open' : ''}`} aria-label="メニュー" inert={menuOpen ? undefined : true}>
+        <p className="rn-menu__label" aria-hidden="true">MENU</p>
+        <ul className="rn-menu__list">
+          {[...NAV, { label: '記事一覧', id: 'journal' }, { label: 'お問い合わせ', id: 'contact' }].map((n) => (
+            <li key={n.id}><a href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a></li>
+          ))}
+        </ul>
+        <button type="button" className="rn-menu__cta" onClick={() => { setMenuOpen(false); navigate('/order') }}>
+          ご注文はこちら<span aria-hidden="true">→</span>
+        </button>
       </nav>
-    </header>
+    </>
   )
 }
 
+/* 背景動画：YouTube のタイトル・投稿者・ロゴ・再生ボタンを見せないため、
+   ① 再生が始まるまで黒いカバーで覆い、② iframe を上下にはみ出させて表示枠外へ逃がす（CSS） */
 function Hero({ isSP }: { isSP: boolean }) {
   const id = isSP ? HERO_VIDEO.sp : HERO_VIDEO.pc
+  const frame = useRef<HTMLIFrameElement>(null)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    setPlaying(false)
+    let timer: number | undefined
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow || typeof e.data !== 'string') return
+      try {
+        const d = JSON.parse(e.data)
+        const state = d.event === 'onStateChange' ? d.info : d.info?.playerState
+        /* 1 = 再生中。開始直後に出るタイトル表示が消えるまで少し待ってからカバーを外す */
+        if (state === 1 && timer === undefined) timer = window.setTimeout(() => setPlaying(true), 1200)
+      } catch { /* YouTube 以外のメッセージは無視 */ }
+    }
+    window.addEventListener('message', onMessage)
+    /* 再生状態を受け取れなかった場合の保険 */
+    const fallback = window.setTimeout(() => setPlaying(true), 8000)
+    return () => {
+      window.removeEventListener('message', onMessage)
+      window.clearTimeout(timer)
+      window.clearTimeout(fallback)
+    }
+  }, [id])
+
+  const listen = () => {
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'rn-hero', channel: 'widget' }), '*')
+  }
+
   return (
     <section id="home" className="rn-hero">
       <h1 className="visually-hidden">会議室がレストランに。JET CHEF 紐を引くだけ、どこでも温かいお弁当</h1>
-      <iframe key={id} className="rn-hero__video" src={yt(id, true)} title="JET CHEF 背景動画" allow="autoplay; encrypted-media" aria-hidden="true" tabIndex={-1} />
+      <iframe
+        ref={frame}
+        key={id}
+        className="rn-hero__video"
+        src={`${yt(id, true)}&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
+        onLoad={listen}
+        title="JET CHEF 背景動画"
+        allow="autoplay; encrypted-media"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <div className={`rn-hero__cover ${playing ? 'is-hidden' : ''}`} aria-hidden="true" />
     </section>
   )
 }
