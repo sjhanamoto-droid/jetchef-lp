@@ -537,6 +537,18 @@ function Footer() {
   )
 }
 
+/* トップと同じフッターを他ページ（/order）でも使うための単体版。
+   .renewal の変数・和紙背景・PC幅の縮小（--rn-zoom）をここで用意する */
+export function RenewalFooter() {
+  const root = useRef<HTMLDivElement>(null)
+  useZoom(root)
+  return (
+    <div className="renewal renewal--footer-only" ref={root} style={{ ['--rn-paper' as string]: `url(${R_IMG.paper})` }}>
+      <Footer />
+    </div>
+  )
+}
+
 export default function Renewal() {
   const isSP = useMedia(SP_QUERY)
   const root = useRef<HTMLDivElement>(null)

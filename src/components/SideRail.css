@@ -69,5 +69,6 @@
   .side-rail { display: none; }
   .mobile-bar { display: flex; }
   /* keep the fixed action bar from covering the last of the page */
-  body { padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom)); }
+  /* ボタンバーがあるページだけ、最後の内容が隠れないよう下に余白をとる */
+  body:has(.mobile-bar) { padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom)); }
 }

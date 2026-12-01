@@ -11,7 +11,7 @@ import Home from './pages/Home'
 import Blog from './pages/Blog'
 import Article from './pages/Article'
 import Order from './pages/Order'
-import Renewal from './pages/Renewal'
+import Renewal, { RenewalFooter } from './pages/Renewal'
 import { LEGACY_HOME } from './lib/paths'
 
 function PanelDeepLink() {
@@ -70,8 +70,10 @@ export default function App() {
             <Route path="/order" element={<Order />} />
           </Routes>
         </main>
-        <Footer />
-        <SideRail />
+        {/* /order はトップ（リニューアル）と同じフッター */}
+        {pathname === '/order' ? <RenewalFooter /> : <Footer />}
+        {/* /order はページ自体が注文画面なので、右側・画面下の「今すぐ注文／お問い合わせ」ボタンは出さない */}
+        {pathname !== '/order' && <SideRail />}
       </div>
 
       <OrderPanel />
