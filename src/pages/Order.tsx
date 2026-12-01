@@ -6,7 +6,8 @@ import '../components/OrderPanel.css'
 import './Order.css'
 
 /* Full-page version of the「ご注文・ご予約」side panel (components/OrderPanel.tsx).
-   Same content and visual language; the side panel is kept as-is. */
+   Same content; the look follows the top page (和紙 × 明朝 × 赤/金, square buttons) — see Order.css.
+   The side panel keeps its own dark style. */
 
 const rowIn = (i: number) => ({
   initial: { opacity: 0, y: 14 },
@@ -28,6 +29,12 @@ export default function Order() {
     <div className="order-page">
       <div className="order-page__body">
         <div className="order-page__inner">
+          <header className="order-page__head">
+            <p className="order-page__en" aria-hidden="true">ORDER</p>
+            <h1 className="order-page__title">ご注文・ご予約</h1>
+            <p className="order-page__lead">ご利用に合わせて、注文方法をお選びください。</p>
+          </header>
+
           {/* オンライン通販でお取り寄せ */}
           {onlineOrder && (
             <section className="panel-section">
