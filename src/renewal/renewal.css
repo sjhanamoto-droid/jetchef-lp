@@ -30,6 +30,10 @@
   z-index: -1;
   background: #eee6d6 var(--rn-paper) 0 0 / 1024px 1024px repeat;
 }
+/* フッター単体（/order）では固定背景を使わない：
+   固定の::beforeが画面全体を覆い、上の注文ボタンが見えなくなるため。背景はフッター自身に敷く */
+.renewal--footer-only::before { content: none; }
+.renewal--footer-only { background: #eee6d6 var(--rn-paper) 0 0 / 1024px 1024px repeat; }
 :where(.renewal) :where(p, h1, h2, h3, dl, dd) { margin: 0; }
 
 .rn-wrap {
