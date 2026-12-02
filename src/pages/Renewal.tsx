@@ -217,6 +217,7 @@ function About() {
         <p className="rn-about__lead rn-ap">
           本当に美味しいものを<br />最高の状態で召し上がっていただくために<br />生まれた新しいお弁当です。
         </p>
+        <img className="rn-about__unagi rn-ap" src={R_IMG.aboutUnagi} alt="うな重のセット（タレ・山椒・肝吸い・香の物付き）" loading="lazy" width={1600} height={900} />
         <div className="rn-about__visual">
           <img className="rn-about__photo rn-ap" src={R_IMG.aboutPhoto} alt="焼肉弁当とうな重" loading="lazy" />
           <p className="rn-about__poem rn-ap">

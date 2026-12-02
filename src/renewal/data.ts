@@ -6,6 +6,8 @@ export const R_IMG = {
   /* 和紙テクスチャ（継ぎ目なしの1024pxタイルを少しぼかしたもの。引き伸ばさず敷き詰める） */
   paper: `${B}/renewal-washi-soft-1024.webp`,
   paperWhite: `${B}/s-1288x1181_v-fms_webp_fb5f5fde-e5a6-4745-8710-ce8e024fb2b0.webp`,
+  /* 「生まれた新しいお弁当です。」の下に入れるうな重セットの写真（16:9） */
+  aboutUnagi: `${B}/about-unagi-DSC04548-1600.webp`,
   aboutPhoto: `${B}/s-1437x1004_v-fms_webp_1330d9cb-677b-4c34-8876-9a4ba7850632.webp`,
   patentBadge: `${B}/s-174x152_webp_05073d38-a8d9-40fe-91cb-cdd2217a875b.webp`,
   logo: `${B}/s-1639x481_v-fms_webp_b2aa9ab4-7e9b-42ff-acb9-8bee038bec61.webp`,
